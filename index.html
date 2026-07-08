@@ -265,4 +265,10 @@ function newQuote(){
   do { i = Math.floor(Math.random()*QUOTES.length); } while (i === lastIdx && QUOTES.length > 1);
   lastIdx = i;
   document.getElementById('qotd-text').textContent = '“'+QUOTES[i].t+'”';
-  document.getElementById('qotd-cite').textContent = '—
+  document.getElementById('qotd-cite').textContent = '— '+QUOTES[i].s;
+}
+
+renderQuotes();
+</script>
+</body>
+</html>
