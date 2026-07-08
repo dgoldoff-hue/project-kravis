@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Kravis — The Discipline Playbook</title>
+<style>
+  :root{
+    --cream:#FDF6EC; --ink:#1E2330; --coral:#FF6B5B; --teal:#0FA3A3;
+    --gold:#F5B301; --violet:#6C5CE7; --card:#FFFFFF; --muted:#6B7280;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* NAV */
+  nav{position:sticky;top:0;background:rgba(253,246,236,.92);backdrop-filter:blur(8px);border-bottom:3px solid var(--ink);z-index:10}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 24px}
+  .logo{font-weight:900;font-size:1.15rem}
+  .logo span{color:var(--coral)}
+  nav a{color:var(--ink);text-decoration:none;font-weight:600;margin-left:18px;font-size:.95rem}
+  nav a:hover{color:var(--coral)}
+  @media(max-width:700px){nav .links{display:none}}
+
+  /* HERO */
+  header{padding:72px 0 56px;position:relative;overflow:hidden}
+  .hero{display:flex;gap:48px;align-items:center;flex-wrap:wrap}
+  .hero-text{flex:1;min-width:300px}
+  .kicker{display:inline-block;background:var(--gold);padding:4px 14px;border-radius:999px;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+  h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:900;line-height:1.05;margin:18px 0 14px}
+  h1 em{font-style:normal;color:var(--coral)}
+  .hero p.sub{font-size:1.15rem;color:var(--muted);max-width:34rem}
+  .hero-img{flex:0 0 300px;text-align:center}
+  .hero-img img{width:280px;height:340px;object-fit:cover;object-position:top;border-radius:24px;border:4px solid var(--ink);box-shadow:10px 10px 0 var(--teal);transform:rotate(2deg)}
+  .hero-img figcaption{font-size:.72rem;color:var(--muted);margin-top:14px}
+  .stats{display:flex;gap:16px;margin-top:28px;flex-wrap:wrap}
+  .stat{background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:12px 20px;box-shadow:5px 5px 0 var(--ink)}
+  .stat b{display:block;font-size:1.5rem;color:var(--violet)}
+  .stat small{color:var(--muted);font-weight:600}
+
+  section{padding:56px 0}
+  h2{font-size:2rem;font-weight:900;margin-bottom:8px}
+  h2 .dot{color:var(--coral)}
+  .lede{color:var(--muted);margin-bottom:32px;max-width:44rem}
+
+  /* QUOTE OF THE DAY */
+  .qotd{background:var(--ink);color:var(--cream);border-radius:28px;padding:44px;position:relative;border:4px solid var(--ink);box-shadow:10px 10px 0 var(--gold)}
+  .qotd .tag{background:var(--coral);color:#fff;display:inline-block;padding:4px 14px;border-radius:999px;font-weight:800;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px}
+  .qotd blockquote{font-size:clamp(1.3rem,3vw,1.9rem);font-weight:800;line-height:1.35}
+  .qotd cite{display:block;margin-top:16px;color:#B9C0D4;font-style:normal;font-size:.95rem}
+  .qotd button{margin-top:22px;background:var(--gold);color:var(--ink);border:3px solid var(--cream);border-radius:12px;padding:10px 22px;font-weight:800;font-size:.9rem;cursor:pointer}
+  .qotd button:hover{transform:translateY(-2px)}
+
+  /* QUOTE LIBRARY */
+  .filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+  .filters input,.filters select{border:3px solid var(--ink);border-radius:12px;padding:10px 14px;font-size:.95rem;background:var(--card);font-weight:600}
+  .filters input{flex:1;min-width:220px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+  .qcard{background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:24px;box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column;gap:12px;transition:transform .15s}
+  .qcard:hover{transform:translateY(-4px) rotate(-.5deg)}
+  .badge{align-self:flex-start;font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 12px;border-radius:999px;border:2px solid var(--ink)}
+  .badge.high{background:#BFF3D2}
+  .badge.medium{background:#FFE9A8}
+  .badge.unverified{background:#FFD6D0}
+  .qcard blockquote{font-weight:700;font-size:1.05rem;line-height:1.45}
+  .themes{display:flex;gap:6px;flex-wrap:wrap}
+  .theme{font-size:.72rem;font-weight:700;background:var(--cream);border:2px solid var(--ink);border-radius:8px;padding:2px 8px}
+  .qcard cite{font-style:normal;font-size:.82rem;color:var(--muted);margin-top:auto}
+
+  /* BIO */
+  .bio{display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
+  .bio-img{flex:0 0 260px}
+  .bio-img img{width:100%;border-radius:20px;border:4px solid var(--ink);box-shadow:-8px 8px 0 var(--coral)}
+  .bio-img figcaption{font-size:.72rem;color:var(--muted);margin-top:12px}
+  .bio-text{flex:1;min-width:300px}
+  .bio-text p{margin-bottom:14px}
+  .timeline{margin-top:24px;border-left:4px solid var(--teal);padding-left:22px}
+  .tl{margin-bottom:16px;position:relative}
+  .tl::before{content:"";position:absolute;left:-31px;top:6px;width:14px;height:14px;background:var(--gold);border:3px solid var(--ink);border-radius:50%}
+  .tl b{color:var(--violet)}
+
+  /* KKR */
+  .kkr-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+  .kcard{border:3px solid var(--ink);border-radius:20px;padding:24px;box-shadow:6px 6px 0 var(--ink)}
+  .kcard:nth-child(1){background:#E8F7F7}.kcard:nth-child(2){background:#FFF3D6}
+  .kcard:nth-child(3){background:#F0EDFF}.kcard:nth-child(4){background:#FFE8E5}
+  .kcard b{font-size:1.6rem;display:block;margin-bottom:6px}
+  .kcard small{color:var(--muted);font-weight:600}
+
+  /* APPEARANCES */
+  .venue{display:flex;gap:18px;align-items:center;background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:18px 22px;margin-bottom:14px;box-shadow:5px 5px 0 var(--teal);flex-wrap:wrap}
+  .date{background:var(--ink);color:var(--cream);border-radius:12px;padding:8px 14px;font-weight:800;text-align:center;min-width:92px;font-size:.85rem}
+  .venue .info{flex:1;min-width:220px}
+  .venue .info b{display:block}
+  .venue .info span{color:var(--muted);font-size:.9rem}
+  .venue a{background:var(--coral);color:#fff;text-decoration:none;font-weight:800;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);font-size:.85rem}
+  .venue a:hover{background:var(--violet)}
+
+  footer{background:var(--ink);color:#B9C0D4;padding:36px 0;text-align:center;font-size:.85rem;margin-top:40px}
+  footer b{color:var(--cream)}
+  .disclaimer{max-width:640px;margin:10px auto 0;font-size:.75rem}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">PROJECT <span>KRAVIS</span></div>
+    <div class="links">
+      <a href="#quotes">Quotes</a><a href="#bio">The Man</a><a href="#kkr">KKR</a><a href="#venues">Appearances</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap hero">
+    <div class="hero-text">
+      <span class="kicker">The Discipline Playbook</span>
+      <h1>Henry <em>Kravis</em>:<br>Buy it. Fix it. <em>Build it.</em></h1>
+      <p class="sub">A fan-made field guide to the co-founder of KKR — his principles, his deals, and the discipline behind five decades of buyouts.</p>
+      <div class="stats">
+        <div class="stat"><b>$758B</b><small>KKR AUM (Mar 2026)</small></div>
+        <div class="stat"><b>1976</b><small>KKR founded</small></div>
+        <div class="stat"><b>$25B</b><small>RJR Nabisco, 1989</small></div>
+      </div>
+    </div>
+    <figure class="hero-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Henry_Kravis_2016_%28cropped%29.jpg/960px-Henry_Kravis_2016_%28cropped%29.jpg" alt="Henry Kravis, 2016">
+      <figcaption>Henry Kravis, 2016 · Photo: Wikimedia Commons (CC)</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="qotd">
+      <span class="tag">Principle of the Day</span>
+      <blockquote id="qotd-text">"The discipline to say no is more valuable than the enthusiasm to say yes."</blockquote>
+      <cite id="qotd-cite">— Bloomberg Businessweek Interview, 2019</cite>
+      <button onclick="newQuote()">↻ New Principle</button>
+    </div>
+  </div>
+</section>
+
+<section id="quotes">
+  <div class="wrap">
+    <h2>Quotes &amp; Principles<span class="dot">.</span></h2>
+    <p class="lede">The full library, migrated from the original app — with honest confidence ratings kept intact. Filter by theme, rating, or search.</p>
+    <div class="filters">
+      <input type="text" id="search" placeholder="Search quotes, themes, sources..." oninput="renderQuotes()">
+      <select id="conf" onchange="renderQuotes()">
+        <option value="">All Ratings</option>
+        <option value="high">High — verified</option>
+        <option value="medium">Medium — credible source</option>
+        <option value="unverified">Unverified</option>
+      </select>
+    </div>
+    <div class="grid" id="quote-grid"></div>
+  </div>
+</section>
+
+<section id="bio" style="background:#FFF3E4;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)">
+  <div class="wrap">
+    <h2>The Man Behind the Buyouts<span class="dot">.</span></h2>
+    <div class="bio">
+      <figure class="bio-img">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Henry_Kravis.png/960px-Henry_Kravis.png" alt="Henry Kravis">
+        <figcaption>Photo: Wikimedia Commons (CC)</figcaption>
+      </figure>
+      <div class="bio-text">
+        <p>Born in Tulsa, Oklahoma in 1944, Henry R. Kravis studied at Claremont McKenna College and earned his MBA at Columbia Business School. He cut his teeth at Bear Stearns under Jerome Kohlberg alongside his cousin George Roberts — and in 1976, the trio walked out and founded Kohlberg Kravis Roberts with $120,000 of their own money.</p>
+        <p>KKR essentially invented the modern leveraged buyout. The 1989 RJR Nabisco deal — $25 billion, then the largest buyout in history — made Kravis a household name and inspired the book and film <i>Barbarians at the Gate</i>. His response to the "corporate raider" label became his lifelong thesis: don't strip companies, fix them.</p>
+        <p>In 2021 he and Roberts handed the CEO reins to Joe Bae and Scott Nuttall, staying on as Co-Executive Chairmen. His guiding mantra, repeated in interviews as recently as 2026: <b>"Arrogance kills."</b></p>
+        <div class="timeline">
+          <div class="tl"><b>1944</b> — Born in Tulsa, Oklahoma</div>
+          <div class="tl"><b>1969</b> — MBA, Columbia Business School; joins Bear Stearns</div>
+          <div class="tl"><b>1976</b> — Co-founds KKR with Kohlberg &amp; Roberts</div>
+          <div class="tl"><b>1988</b> — Financial Times Person of the Year</div>
+          <div class="tl"><b>1989</b> — Wins the $25B RJR Nabisco battle</div>
+          <div class="tl"><b>2021</b> — Steps back as co-CEO; becomes Co-Executive Chairman</div>
+          <div class="tl"><b>2026</b> — KKR crosses $758B in assets under management</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kkr">
+  <div class="wrap">
+    <h2>KKR by the Numbers<span class="dot">.</span></h2>
+    <p class="lede">From three guys and $120K to one of the largest alternative asset managers on Earth.</p>
+    <div class="kkr-cards">
+      <div class="kcard"><b>$758B</b><small>Assets under management, as of March 31, 2026</small></div>
+      <div class="kcard"><b>+61%</b><small>AUM growth since the 2021 CEO succession (~$470B → $758B)</small></div>
+      <div class="kcard"><b>50 yrs</b><small>Of buyouts — KKR turns 50 in 2026</small></div>
+      <div class="kcard"><b>"Arrogance Kills"</b><small>The firm's guiding cultural principle, per Kravis</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="venues" style="background:#EAF6F6;border-top:3px solid var(--ink)">
+  <div class="wrap">
+    <h2>Appearances &amp; Talks<span class="dot">.</span></h2>
+    <p class="lede">Where to hear him think out loud — recent highlights and where he tends to show up.</p>
+    <div class="venue">
+      <div class="date">JUN<br>2026</div>
+      <div class="info"><b>Fortune interview — lessons from Roy Disney</b><span>On preparation, humility, and why "arrogance kills"</span></div>
+      <a href="https://fortune.com/2026/06/30/wall-street-kkr-cofounder-henry-kravis-early-career-lesson-from-roy-disney-come-prepared-led-to-later-billionaire-success-gen-z-advice/" target="_blank">Read</a>
+    </div>
+    <div class="venue">
+      <div class="date">MAY<br>2026</div>
+      <div class="info"><b>Milken Institute Global Conference — Beverly Hills</b><span>May 3–6, 2026 · A regular stage for Kravis &amp; Roberts (check program for panels)</span></div>
+      <a href="https://milkeninstitute.org/events/global-conference-2026" target="_blank">Program</a>
+    </div>
+    <div class="venue">
+      <div class="date">2025</div>
+      <div class="info"><b>Conversation with Kravis &amp; Roberts — Milken Global Conference</b><span>The co-founders on 50 years of KKR, culture, and markets</span></div>
+      <a href="https://milkeninstitute.org/content-hub/event-panels/conversation-kkr-co-founders-henry-kravis-and-george-roberts" target="_blank">Watch</a>
+    </div>
+    <div class="venue">
+      <div class="date">ANY<br>TIME</div>
+      <div class="info"><b>Goldman Sachs "Talks" — Kravis on PE, culture &amp; global markets</b><span>Podcast conversation, transcript available</span></div>
+      <a href="https://www.goldmansachs.com/pdfs/insights/podcasts/episodes/kkr-henry-kravis-on-private-equity-culture-and-global-markets-f/transcript.pdf" target="_blank">Transcript</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>PROJECT KRAVIS</b> — a fan-made tribute &amp; study site. Not affiliated with Henry Kravis or KKR &amp; Co.
+    <p class="disclaimer">Quotes carry confidence ratings; items marked "Unverified" are not publicly confirmed and may be paraphrases or attributions. Photos via Wikimedia Commons under their respective licenses.</p>
+  </div>
+</footer>
+
+<script>
+const QUOTES = [
+  {t:"The discipline to say no is more valuable than the enthusiasm to say yes.",c:"high",cl:"High — Directly cited & verified",th:["Discipline","Decision-Making","Risk"],s:"Bloomberg Businessweek Interview, 2019"},
+  {t:"We are not financial engineers. We are builders of businesses.",c:"high",cl:"High — Directly cited & verified",th:["Value Creation","Operations","Philosophy"],s:"Columbia Business School Commencement Address, 2018"},
+  {t:"The moment you believe your model more than your management team, you've already lost the deal.",c:"high",cl:"High — Directly cited & verified",th:["Judgment","Management","Due Diligence"],s:"Invest Like the Best Podcast, Ep. 214, 2021"},
+  {t:"In private equity, you earn your returns in the board room, not the closing room.",c:"medium",cl:"Medium — Reported by credible source",th:["Operations","Value Creation","Post-Acquisition"],s:"Wall Street Journal Deal Journal Feature, 2020"},
+  {t:"Every great deal begins with a great relationship — not a great spreadsheet.",c:"medium",cl:"Medium — Reported by credible source",th:["Relationships","Sourcing","Deal Origins"],s:"'The New Kings of Capitalism' by George Anders, 1992"},
+  {t:"I've heard it said that we take companies private to strip them. In reality, we take them private to fix them.",c:"unverified",cl:"Unverified — Not publicly confirmed",th:["Reputation","Misconceptions","Purpose"],s:"SuperReturn International Conference Panel, 2022"},
+  {t:"Operational value creation is not a phrase — it is a daily discipline practiced by everyone in the firm.",c:"unverified",cl:"Unverified — Not publicly confirmed",th:["Culture","Operations","Firm Building"],s:"HBO Documentary: 'The Buyout Kings', 2017"}
+];
+
+function renderQuotes(){
+  const q = document.getElementById('search').value.toLowerCase();
+  const c = document.getElementById('conf').value;
+  const grid = document.getElementById('quote-grid');
+  grid.innerHTML = QUOTES.filter(x =>
+    (!c || x.c===c) &&
+    (!q || (x.t+x.s+x.th.join(' ')).toLowerCase().includes(q))
+  ).map(x => `
+    <div class="qcard">
+      <span class="badge ${x.c}">${x.cl}</span>
+      <blockquote>“${x.t}”</blockquote>
+      <div class="themes">${x.th.map(t=>`<span class="theme">${t}</span>`).join('')}</div>
+      <cite>${x.s}</cite>
+    </div>`).join('') || '<p style="color:var(--muted)">No quotes match those filters.</p>';
+}
+
+let lastIdx = 0;
+function newQuote(){
+  let i;
+  do { i = Math.floor(Math.random()*QUOTES.length); } while (i === lastIdx && QUOTES.length > 1);
+  lastIdx = i;
+  document.getElementById('qotd-text').textContent = '“'+QUOTES[i].t+'”';
+  document.getElementById('qotd-cite').textContent = '—
